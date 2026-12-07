@@ -1121,8 +1121,8 @@ function ContactSection() {
               <div className="space-y-4">
                 {[
                   { icon: ICONS.mail,  label: "Email us",   value: "hello@zntrix.com",      href: "mailto:hello@zntrix.com" },
-                  { icon: ICONS.phone, label: "Call us",    value: "+1 (888) 5-ZNTRIX",     href: "tel:+18885968749" },
-                  { icon: ICONS.map,   label: "Headquarters",value:"San Francisco, CA / Remote",href: "#" },
+                  { icon: ICONS.phone, label: "Call us",    value: "917033742212",     href: "tel:917033742212" },
+                  { icon: ICONS.map,   label: "Headquarters",value:"New Delhi, CA / Remote",href: "#" },
                 ].map((c) => (
                   <a key={c.label} href={c.href} className="flex items-center gap-4 p-4 rounded-[14px] transition-all duration-200 hover:bg-blue-50 group" style={{ textDecoration: "none" }}>
                     <div className="w-10 h-10 rounded-[10px] flex items-center justify-center flex-shrink-0" style={{ background: "rgba(37,99,235,.08)", color: BRAND.blue, border: "1px solid rgba(37,99,235,.12)" }}>
