@@ -1,0 +1,10 @@
+{
+  "description": "ZNTRIX offers innovative AI, SaaS, and cloud solutions for businesses, enhancing growth with scalable applications and enterprise-grade software.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
