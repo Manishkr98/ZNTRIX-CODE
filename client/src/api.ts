@@ -10,23 +10,6 @@
  * 2. Inquiry endpoints are wired to:
  *      POST /user/inquiries → submitContactForm() & submitProductInquiry()
  *
- * 3. If you use axios, install it and swap `fetch` → `axios`.
- *    The TypeScript types in `src/types.ts` remain unchanged.
- *
- * 4. For authentication, add your token in getHeaders() below.
- *
- * ─────────────────────────────────────────────────────────────
- * ENDPOINT MAP (fill in your actual routes)
- * ─────────────────────────────────────────────────────────────
- *  POST  /user/inquiries       → submitContactForm()
- *  POST  /newsletter/subscribe → subscribeNewsletter()
- *  GET   /testimonials         → fetchTestimonials()
- *  GET   /blog                 → fetchBlogPosts()
- *  GET   /portfolio            → fetchPortfolioItems()
- *  GET   /careers              → fetchJobListings()
- *  GET   /stats                → fetchStats()
- *  POST  /user/inquiries       → submitProductInquiry()
- * ─────────────────────────────────────────────────────────────
  */
 
 import type {
@@ -285,22 +268,6 @@ export async function fetchPortfolioItems(): Promise<ApiResponse<PortfolioItem[]
 export async function fetchJobListings(): Promise<ApiResponse<JobListing[]>> {
   await delay(400);
   return { success: true, data: MOCK_JOBS };
-}
-
-/* ══════════════════════════════════════════════
-7. LIVE STATISTICS
-   ══════════════════════════════════════════════ */
-export async function fetchStats(): Promise<ApiResponse<Stat[]>> {
-  await delay(300);
-  return {
-    success: true,
-    data: [
-      { label: "Projects Delivered", value: "50+", sub: "Across 14 countries" },
-      { label: "SaaS Products", value: "10+", sub: "In active production" },
-      { label: "Uptime SLA", value: "99.9%", sub: "Guaranteed reliability" },
-      { label: "Global Clients", value: "40+", sub: "Enterprise & SMB" },
-    ],
-  };
 }
 
 /* ══════════════════════════════════════════════

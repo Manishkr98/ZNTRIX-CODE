@@ -14,7 +14,6 @@ import {
   subscribeNewsletter,
   fetchBlogPosts,
   fetchPortfolioItems,
-  fetchStats,
 } from "./api";
 
 import type {
@@ -1409,70 +1408,7 @@ function TechBadge({ t, variant }: { t: string; variant: "light" | "blue" }) {
   );
 }
 
-/* ═══════════════════════════════════════════════════════════
-   § 10 – STATISTICS
-═══════════════════════════════════════════════════════════ */
-function Statistics() {
-  const [stats, setStats] = useState<Stat[]>([]);
 
-  useEffect(() => {
-    fetchStats().then((res) => {
-      if (res.success) setStats(res.data);
-    });
-  }, []);
-
-const fallback: Stat[] = [
-    { label: "Engineering First", value: "AI-First", sub: "Built into every workflow" },
-    { label: "Modern Stack", value: "100%", sub: "React, Node, Python & Cloud" },
-    { label: "Delivery Model", value: "Agile", sub: "Weekly sprint demos" },
-    { label: "Direct Access", value: "24h", sub: "Founder-led communication" },
-  ];
-
-  const display = stats.length ? stats : fallback;
-
-  return (
-    <section className="py-24 bg-blue-section relative overflow-hidden">
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 50% 80% at 50% 50%,rgba(255,255,255,.04) 0%,transparent 70%)",
-        }}
-      />
-      <div className="max-w-[1320px] mx-auto px-6 lg:px-10 relative">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {display.map((s, i) => (
-            <Reveal key={s.label} delay={i * 80}>
-              <div
-                className="text-center p-8 rounded-[20px]"
-                style={{
-                  background: "rgba(255,255,255,.07)",
-                  border: "1px solid rgba(255,255,255,.12)",
-                  backdropFilter: "blur(8px)",
-                }}
-              >
-                <div
-                  className="font-display font-bold text-white mb-2"
-                  style={{
-                    fontSize: "clamp(38px,5vw,64px)",
-                    letterSpacing: "-0.05em",
-                    lineHeight: 1,
-                  }}
-                >
-                  {s.value}
-                </div>
-                <div className="font-display font-semibold text-blue-100 text-base mb-1">
-                  {s.label}
-                </div>
-                <div className="font-body text-blue-200 text-sm">{s.sub}</div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function TestimonialCard({ t }: { t: Testimonial }) {
   const feat = !!t.featured;
@@ -2661,7 +2597,6 @@ export default function App() {
       <Industries />
       <WhyZntrix />
       <TechStack />
-      <Statistics />
       <Portfolio />
       <Blog />
       <CTABanner />
